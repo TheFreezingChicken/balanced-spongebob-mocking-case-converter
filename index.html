@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 The Freezing Chicken -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
+<html lang="en">
+<head>
+  <!-- Use the device width so the editors stack naturally on small screens. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mocking SpongeBob Text Converter</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Load the standalone converter before wiring it to the editors. -->
+  <script defer src="libraries/javascript/mock-case.js"></script>
+  <script defer src="mock.js"></script>
+</head>
+<body>
+  <main>
+    <!-- Name the meme in its own mixed case and link to its origin. -->
+    <h1 aria-label="Mocking SpongeBob">MoCkInG SpOnGeBoB</h1>
+    <p>Give your text the sarcastic caps of the
+      <a href="https://knowyourmeme.com/memes/mocking-spongebob">Mocking SpongeBob meme</a>.</p>
+
+    <!-- Editors. The starter sentence is selected on first focus for easy replacement. -->
+    <div class="editors">
+      <section>
+        <label for="source">Your text</label>
+        <textarea id="source" placeholder="Type or paste here…">I never use sarcasm.</textarea>
+        <button id="shuffle">↻ Shuffle</button>
+      </section>
+
+      <!-- Result. Read-only text stays selectable for manual copying. -->
+      <section>
+        <label for="result">Mocking text</label>
+        <textarea id="result" readonly></textarea>
+        <button id="copy" aria-live="polite">Copy text</button>
+      </section>
+    </div>
+
+    <!-- Open both the source and the readable license page on GitHub. -->
+    <footer>Runs in your browser ·
+      <a href="https://github.com/TheFreezingChicken/balanced-spongebob-mocking-case-web-converter">Source</a>
+      · <a href="https://github.com/TheFreezingChicken/balanced-spongebob-mocking-case-web-converter/blob/core/LICENSE">License</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+# SPDX-FileCopyrightText: 2026 The Freezing Chicken
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# POSIX awk needs both source files on its command line. Pass text as data,
+# never as an awk expression, a variable assignment or a filename.
+lib="$(dirname "$0")/mock_case.awk"
+case ${1--} in
+    -h|--help) printf '%s\n' 'Usage: mock-awk [-h|--help] [-i|--stdin|-- TEXT|TEXT ...]'; exit 0 ;;
+    -|-i|--stdin) ;;
+    *)
+        if [ "$1" = -- ]; then shift; fi
+        export MOCK_CASE_TEXT="$*"
+        exec awk -f "$lib" -f "$(dirname "$0")/argument.awk"
+        ;;
+esac
+
+# Read standard input until EOF and flush each output record.
+exec awk -f "$lib" -f "$(dirname "$0")/stream.awk"
