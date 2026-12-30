@@ -9,6 +9,10 @@ Give ordinary text the sarcastic, uneven capitalization of the
 Type or paste a line to see it change as you write. Hit **Shuffle** for a different
 take on the same words, then **Copy text** when it looks right.
 
+## Use it online
+
+[Open the web converter](https://thefreezingchicken.github.io/balanced-spongebob-mocking-case-converter/)
+
 ## Use it in your code or terminal
 
 Choose from **dozens of programming and scripting languages** in the
